@@ -50,7 +50,7 @@ async function handleRegister() {
         <div class="text-center mb-8">
           <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Daftar Akun Baru</h1>
           <p class="text-gray-500 mt-2 dark:text-gray-400">
-            Buat akun untuk mulai menggunakan Purdia
+            Buat akun untuk mulai menggunakan Vellyzium
           </p>
         </div>
 

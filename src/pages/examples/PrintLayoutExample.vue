@@ -8,10 +8,10 @@ const invoiceData = {
   date: 'July 26, 2026',
   dueDate: 'August 26, 2026',
   from: {
-    name: 'Purdia Inc.',
+    name: 'Vellyzium Inc.',
     address: 'Jl. Sudirman No. 123',
     city: 'Jakarta 12190, Indonesia',
-    email: 'billing@purdia.dev',
+    email: 'billing@vellyzium.dev',
     phone: '+62 21 555 0123',
   },
   to: {
@@ -31,7 +31,7 @@ const invoiceData = {
   tax: 880,
   total: 9680,
   notes: 'Payment is due within 30 days. Please include invoice number in your transfer reference.',
-  paymentMethod: 'Bank Transfer — BCA 1234567890 (Purdia Inc.)',
+  paymentMethod: 'Bank Transfer — BCA 1234567890 (Vellyzium Inc.)',
 }
 
 const showPreview = ref(false)
@@ -77,7 +77,7 @@ function printInvoice() {
               <span class="text-sm font-bold text-white">P</span>
             </div>
             <span class="text-xl font-bold text-gray-900 dark:text-white print:text-black"
-              >Purdia</span
+              >Vellyzium</span
             >
           </div>
           <p class="text-sm text-gray-500 dark:text-gray-400 print:text-gray-600">

@@ -39,7 +39,7 @@ async function handleLogin() {
     <div class="w-full max-w-md">
       <div class="bg-white rounded-2xl shadow-lg p-8 dark:bg-gray-800">
         <div class="text-center mb-8">
-          <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Masuk ke Purdia</h1>
+          <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Masuk ke Vellyzium</h1>
           <p class="text-gray-500 mt-2 dark:text-gray-400">
             Masukkan kredensial Anda untuk melanjutkan
           </p>

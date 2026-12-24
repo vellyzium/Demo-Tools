@@ -3,11 +3,11 @@ import { BaseAccordion, BaseCard } from '@purdia/ui'
 
 const defaultItems = [
   {
-    title: 'What is Purdia UI?',
-    content: 'Purdia UI is a modern component library built with Vue 3 and Tailwind CSS.',
+    title: 'What is Vellyzium UI?',
+    content: 'Vellyzium UI is a modern component library built with Vue 3 and Tailwind CSS.',
   },
   { title: 'How do I install it?', content: 'You can install it via npm: npm install @purdia/ui' },
-  { title: 'Is it open source?', content: 'Yes, Purdia UI is fully open source and free to use.' },
+  { title: 'Is it open source?', content: 'Yes, Vellyzium UI is fully open source and free to use.' },
 ]
 
 const disabledItems = [

@@ -94,7 +94,7 @@ export default [
     },
   },
 
-  // Purdia overrides
+  // Vellyzium overrides
   {
     rules: {
       // TypeScript

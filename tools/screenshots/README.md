@@ -1,11 +1,11 @@
 # Page Capture Tool
 
-Tool otomatis untuk capture semua halaman Purdia dan simpan ke `docs/screenshots/`.
+Tool otomatis untuk capture semua halaman Vellyzium dan simpan ke `docs/screenshots/`.
 
 ## Prerequisites
 
 - Node.js >= 18
-- Dev server Purdia harus jalan di `http://localhost:5173`
+- Dev server Vellyzium harus jalan di `http://localhost:5173`
 
 ## Setup
 

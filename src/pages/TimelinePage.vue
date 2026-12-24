@@ -53,11 +53,11 @@ const posts = ref<Post[]>([
   },
   {
     id: 2,
-    author: 'Purdia Team',
+    author: 'Vellyzium Team',
     role: 'Official',
     time: '5 hours ago',
     content:
-      'We are thrilled to announce Purdia v1.0! After months of development, we are launching with 40+ components, 9 business modules, and a monorepo architecture that makes customization a breeze.',
+      'We are thrilled to announce Vellyzium v1.0! After months of development, we are launching with 40+ components, 9 business modules, and a monorepo architecture that makes customization a breeze.',
     likes: 128,
     comments: 23,
     shares: 45,

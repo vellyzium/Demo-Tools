@@ -452,7 +452,7 @@ function isCategoryActive(category: MenuCategory) {
       <span
         v-if="!collapsed"
         class="font-bold text-lg text-gray-900 whitespace-nowrap dark:text-gray-100"
-        >Purdia</span
+        >Vellyzium</span
       >
     </div>
 

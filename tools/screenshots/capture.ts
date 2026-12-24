@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 /**
- * Purdia Page Capture Tool
+ * Vellyzium Page Capture Tool
  *
  * Captures all major pages grouped by category.
  * Output goes to ../../docs/screenshots/<category>/<name>.png

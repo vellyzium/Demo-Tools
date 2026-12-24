@@ -53,7 +53,7 @@ All components are published as `@purdia/ui` with full TypeScript props, variant
 
 ## Pattern Pages
 
-In addition to individual components, Purdia includes full-page pattern examples:
+In addition to individual components, Vellyzium includes full-page pattern examples:
 
 | Pattern | Route | Description |
 |---------|-------|-------------|

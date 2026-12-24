@@ -1,6 +1,6 @@
 # Dashboard
 
-Halaman utama aplikasi Purdia dengan overview metrics dan charts.
+Halaman utama aplikasi Vellyzium dengan overview metrics dan charts.
 
 ## Pages
 

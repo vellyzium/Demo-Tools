@@ -54,7 +54,7 @@ const testimonials = [
     name: 'Sarah Johnson',
     role: 'CTO at TechCorp',
     content:
-      'Purdia saved us months of development time. The component library is comprehensive and the code quality is exceptional.',
+      'Vellyzium saved us months of development time. The component library is comprehensive and the code quality is exceptional.',
     rating: 5,
   },
   {
@@ -92,7 +92,7 @@ const stats = [
           <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center">
             <span class="text-sm font-bold text-white">P</span>
           </div>
-          <span class="text-lg font-bold text-gray-900 dark:text-white">Purdia</span>
+          <span class="text-lg font-bold text-gray-900 dark:text-white">Vellyzium</span>
         </div>
         <nav class="hidden md:flex items-center gap-8">
           <a
@@ -237,7 +237,7 @@ const stats = [
         <div class="text-center max-w-2xl mx-auto mb-14">
           <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Loved by developers</h2>
           <p class="text-gray-500 dark:text-gray-400 mt-3 text-lg">
-            See what teams are saying about building with Purdia.
+            See what teams are saying about building with Vellyzium.
           </p>
         </div>
 
@@ -311,7 +311,7 @@ const stats = [
               <div class="w-7 h-7 rounded-lg bg-primary-600 flex items-center justify-center">
                 <span class="text-xs font-bold text-white">P</span>
               </div>
-              <span class="text-sm font-bold text-gray-900 dark:text-white">Purdia</span>
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Vellyzium</span>
             </div>
             <p class="text-sm text-gray-500 dark:text-gray-400">
               Modern admin dashboard template built with Vue 3, TypeScript, and Tailwind CSS.
@@ -419,7 +419,7 @@ const stats = [
           class="flex items-center justify-between mt-10 pt-6 border-t border-gray-200 dark:border-gray-800"
         >
           <p class="text-xs text-gray-400 dark:text-gray-500">
-            &copy; 2026 Purdia. All rights reserved.
+            &copy; 2026 Vellyzium. All rights reserved.
           </p>
           <div class="flex items-center gap-4">
             <a href="#" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">

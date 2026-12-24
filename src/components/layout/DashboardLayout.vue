@@ -24,7 +24,7 @@ function toggleSidebar() {
           <div
             class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 dark:text-gray-500"
           >
-            <span>&copy; {{ new Date().getFullYear() }} Purdia. All rights reserved.</span>
+            <span>&copy; {{ new Date().getFullYear() }} Vellyzium. All rights reserved.</span>
             <span>v0.1.0</span>
           </div>
         </footer>

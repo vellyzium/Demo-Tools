@@ -1,6 +1,6 @@
 # 📦 Monorepo Packages
 
-Purdia is organized as an npm workspace monorepo. Shared logic lives in `packages/` and is consumed via `@purdia/*` imports.
+Vellyzium is organized as an npm workspace monorepo. Shared logic lives in `packages/` and is consumed via `@purdia/*` imports.
 
 ## Package List
 

@@ -1,6 +1,6 @@
 # @purdia/ui
 
-Reusable Vue 3 UI component library for Purdia ecosystem.
+Reusable Vue 3 UI component library for Vellyzium ecosystem.
 
 ## Installation
 

@@ -1,7 +1,7 @@
 {
   "name": "@purdia/eslint-config",
   "version": "0.1.0",
-  "description": "Shared ESLint flat config for Purdia projects",
+  "description": "Shared ESLint flat config for Vellyzium projects",
   "files": [
     "index.js"
   ],

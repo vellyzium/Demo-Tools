@@ -36,7 +36,7 @@ const client = ref<string | number>('PT Maju Jaya')
 const status = ref<string | number>('unpaid')
 const invoiceDate = ref('2025-07-01')
 const dueDate = ref('2025-07-31')
-const notes = ref('Payment can be made via bank transfer to BCA 1234567890 a/n PT Purdia')
+const notes = ref('Payment can be made via bank transfer to BCA 1234567890 a/n PT Vellyzium')
 const items = ref<InvoiceItem[]>([
   { description: 'Website Development', qty: 1, price: 8000000 },
   { description: 'UI/UX Design', qty: 1, price: 4000000 },

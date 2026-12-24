@@ -28,8 +28,8 @@ const themeStore = useThemeStore()
 const toast = useToast()
 
 const defaults: SettingsForm = {
-  siteName: 'Purdia',
-  supportEmail: 'support@purdia.dev',
+  siteName: 'Vellyzium',
+  supportEmail: 'support@vellyzium.dev',
   language: localStorage.getItem('app_locale') ?? 'en',
   timezone: 'Asia/Jakarta',
   dateFormat: 'DD/MM/YYYY',

@@ -86,7 +86,7 @@ Sarah`,
     id: 2,
     from: 'GitHub',
     email: 'notifications@github.com',
-    subject: '[purdia/purdia] Pull request #142: Add dark mode support',
+    subject: '[vellyzium/vellyzium] Pull request #142: Add dark mode support',
     preview: 'Mike Chen requested your review on this pull request...',
     body: `Mike Chen requested your review on pull request #142.
 
@@ -99,7 +99,7 @@ Changes:
 - New useTheme composable
 - Updated documentation
 
-View on GitHub: https://github.com/purdia/purdia/pull/142`,
+View on GitHub: https://github.com/vellyzium/vellyzium/pull/142`,
     time: '9:45 AM',
     date: 'Today',
     read: false,
@@ -138,7 +138,7 @@ Alex`,
     id: 4,
     from: 'Stripe',
     email: 'receipts@stripe.com',
-    subject: 'Your receipt from Purdia Inc.',
+    subject: 'Your receipt from Vellyzium Inc.',
     preview: 'Your payment of $49.00 for Pro Plan (monthly) was successful...',
     body: `Payment Receipt
 

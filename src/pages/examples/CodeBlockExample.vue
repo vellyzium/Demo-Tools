@@ -100,8 +100,8 @@ ${'<'}/script>
     label: 'Shell',
     filename: 'terminal',
     code: `# Clone the repository
-git clone https://github.com/anggagewor/purdia.git
-cd purdia
+git clone https://github.com/vellyzium/Demo-Tools.git
+cd Demo-Tools
 
 # Install dependencies (workspace packages auto-linked)
 npm install
@@ -147,7 +147,7 @@ npm run type-check`,
     label: 'JSON',
     filename: 'package.json',
     code: `{
-  "name": "purdia",
+  "name": "vellyzium",
   "version": "1.0.0",
   "private": true,
   "workspaces": ["packages/*"],

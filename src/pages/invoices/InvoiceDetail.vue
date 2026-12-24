@@ -26,7 +26,7 @@ const invoice = ref({
     { description: 'Monthly Hosting', qty: 3, price: 500000 },
     { description: 'Domain Registration', qty: 1, price: 150000 },
   ],
-  notes: 'Payment can be made via bank transfer to BCA 1234567890 a/n PT Purdia',
+  notes: 'Payment can be made via bank transfer to BCA 1234567890 a/n PT Vellyzium',
   taxRate: 11,
 })
 

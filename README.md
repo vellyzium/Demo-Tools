@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./docs/banner.png" alt="Purdia">
+  <img src="./docs/banner.png" alt="Vellyzium">
 </p>
 
-<h1 align="center">Purdia</h1>
+<h1 align="center">Vellyzium</h1>
 
 <p align="center">
 A production-ready Vue 3 admin dashboard built for real business applications.
@@ -35,7 +35,7 @@ A production-ready Vue 3 admin dashboard built for real business applications.
 
 ---
 
-## Why Purdia?
+## Why Vellyzium?
 
 - **Real business modules.** CRM, HRM, POS, Accounting, Inventory — 200+ pages of production-style patterns, not isolated demos.
 - **Package-first architecture.** 12 internal `@purdia/*` packages — each designed to be published to npm when ready.
@@ -137,11 +137,11 @@ npm run preview
 
 ## Architecture
 
-Purdia is a package-first monorepo where reusable libraries are developed, tested, and validated before being published to npm as standalone packages.
+Vellyzium is a package-first monorepo where reusable libraries are developed, tested, and validated before being published to npm as standalone packages.
 
 - **Package isolation:** Core utilities live in `packages/` because when they're stable, they go straight to npm — no refactoring from `src/` needed.
 - **Stateless frontend:** The client only holds transient UI state (auth sessions, theme, sidebar). All business logic lives in the backend API.
-- **Template vs. application boundary:** Purdia provides UI primitives, design system, and utility contracts. Domain models and business workflows belong in whatever app consumes these packages.
+- **Template vs. application boundary:** Vellyzium provides UI primitives, design system, and utility contracts. Domain models and business workflows belong in whatever app consumes these packages.
 
 ---
 
@@ -214,7 +214,7 @@ Contributions are welcome. Feel free to open issues or submit pull requests.
 
 ## About
 
-Purdia started as the dashboard I wanted but couldn't find. Every package, component, and feature exists because it solved a real problem in one of my own applications. This repository evolves alongside the products I build — expect continuous improvements instead of artificial roadmap releases.
+Vellyzium started as the dashboard I wanted but couldn't find. Every package, component, and feature exists because it solved a real problem in one of my own applications. This repository evolves alongside the products I build — expect continuous improvements instead of artificial roadmap releases.
 
 Contributions, bug reports, and ideas are always welcome.
 

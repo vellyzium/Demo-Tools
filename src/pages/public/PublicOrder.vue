@@ -158,7 +158,7 @@ function formatRp(n: number) {
     <div class="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 shadow-sm">
       <div class="max-w-lg mx-auto flex items-center justify-between">
         <div>
-          <h1 class="text-lg font-bold text-gray-900">Purdia</h1>
+          <h1 class="text-lg font-bold text-gray-900">Vellyzium</h1>
           <p class="text-xs text-gray-500">{{ tableName }} · Self Order</p>
         </div>
         <div v-if="!orderSubmitted" class="relative">

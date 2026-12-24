@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import {
   MapPin,
   Calendar,
@@ -29,7 +29,12 @@ import {
   BaseBadge,
   BaseTabs,
   BaseCheckbox,
+  BaseModal,
 } from '@purdia/ui'
+import { useToast } from '@purdia/toast'
+
+const toast = useToast()
+const PROFILE_KEY = 'profile_data'
 
 const activeTab = ref('activity')
 
@@ -43,25 +48,81 @@ const tabs = [
 const profile = ref({
   name: 'Angga Setiawan',
   username: '@anggagewor',
-  email: 'angga@purdia.dev',
-  bio: 'Full-stack developer passionate about Vue.js, TypeScript, and building beautiful user interfaces. Creator of Purdia.',
+  email: 'angga@vellyzium.dev',
+  bio: 'Full-stack developer passionate about Vue.js, TypeScript, and building beautiful user interfaces. Creator of Vellyzium.',
   location: 'Jakarta, Indonesia',
-  website: 'https://purdia.dev',
+  website: 'https://vellyzium.dev',
   joinDate: 'January 2024',
   followers: 1240,
   following: 385,
   projects: 42,
 })
 
+// Edit profile modal
+const showEditProfile = ref(false)
+const editForm = ref({ ...profile.value })
+
+function openEditProfile() {
+  editForm.value = { ...profile.value }
+  showEditProfile.value = true
+}
+
+function saveProfile() {
+  profile.value = { ...profile.value, ...editForm.value }
+  settings.value = {
+    ...settings.value,
+    displayName: profile.value.name,
+    email: profile.value.email,
+    bio: profile.value.bio.replace(/ Creator of Vellyzium\.$/, ''),
+    location: profile.value.location,
+    website: profile.value.website,
+  }
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile.value))
+  showEditProfile.value = false
+  toast.success('Profile updated.')
+}
+
 // Settings form
 const settings = ref({
   displayName: 'Angga Setiawan',
-  email: 'angga@purdia.dev',
+  email: 'angga@vellyzium.dev',
   bio: 'Full-stack developer passionate about Vue.js, TypeScript, and building beautiful user interfaces.',
   location: 'Jakarta, Indonesia',
-  website: 'https://purdia.dev',
+  website: 'https://vellyzium.dev',
   language: 'English',
   timezone: 'Asia/Jakarta (GMT+7)',
+})
+
+function saveChanges() {
+  profile.value = {
+    ...profile.value,
+    name: settings.value.displayName,
+    email: settings.value.email,
+    bio: settings.value.bio,
+    location: settings.value.location,
+    website: settings.value.website,
+  }
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile.value))
+  toast.success('Changes saved.')
+}
+
+onMounted(() => {
+  try {
+    const saved = localStorage.getItem(PROFILE_KEY)
+    if (saved) {
+      profile.value = { ...profile.value, ...JSON.parse(saved) }
+      settings.value = {
+        ...settings.value,
+        displayName: profile.value.name,
+        email: profile.value.email,
+        bio: profile.value.bio,
+        location: profile.value.location,
+        website: profile.value.website,
+      }
+    }
+  } catch {
+    // Ignore broken saved data and keep the defaults.
+  }
 })
 
 // Security
@@ -181,7 +242,7 @@ const notifications = [
           <p class="text-sm text-gray-500 dark:text-gray-400">{{ profile.username }}</p>
         </div>
 
-        <BaseButton variant="outline" size="sm">
+        <BaseButton variant="outline" size="sm" @click="openEditProfile">
           <template #icon-left><Edit3 class="w-4 h-4" /></template>
           Edit Profile
         </BaseButton>
@@ -202,7 +263,12 @@ const notifications = [
             </div>
             <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
               <LinkIcon class="w-4 h-4 shrink-0" />
-              <a href="#" class="text-primary-600 dark:text-primary-400 hover:underline">
+              <a
+                :href="profile.website"
+                target="_blank"
+                rel="noopener"
+                class="text-primary-600 dark:text-primary-400 hover:underline"
+              >
                 {{ profile.website }}
               </a>
             </div>
@@ -299,7 +365,9 @@ const notifications = [
                 <BaseInput v-model="settings.timezone" label="Timezone" />
               </div>
               <div class="flex justify-end">
-                <BaseButton variant="primary" size="sm">Save Changes</BaseButton>
+                <BaseButton variant="primary" size="sm" @click="saveChanges">
+                  Save Changes
+                </BaseButton>
               </div>
             </div>
           </BaseCard>
@@ -445,5 +513,23 @@ const notifications = [
         </div>
       </div>
     </div>
+
+    <!-- Edit profile modal -->
+    <BaseModal v-model="showEditProfile" title="Edit Profile" size="md">
+      <div class="space-y-4">
+        <BaseInput v-model="editForm.name" label="Name" />
+        <BaseInput v-model="editForm.username" label="Username" />
+        <BaseInput v-model="editForm.email" label="Email" type="email" />
+        <BaseInput v-model="editForm.bio" label="Bio" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <BaseInput v-model="editForm.location" label="Location" />
+          <BaseInput v-model="editForm.website" label="Website" />
+        </div>
+      </div>
+      <template #footer>
+        <BaseButton variant="ghost" size="sm" @click="showEditProfile = false">Cancel</BaseButton>
+        <BaseButton variant="primary" size="sm" @click="saveProfile">Save Profile</BaseButton>
+      </template>
+    </BaseModal>
   </div>
 </template>

@@ -5,9 +5,9 @@ import { BaseCard, BaseButton } from '@purdia/ui'
 
 const activeView = ref<'preview' | 'split' | 'source'>('split')
 
-const markdownSource = ref(`# Purdia Documentation
+const markdownSource = ref(`# Vellyzium Documentation
 
-Welcome to **Purdia** — a modern Vue 3 admin dashboard template built with TypeScript and Tailwind CSS.
+Welcome to **Vellyzium** — a modern Vue 3 admin dashboard template built with TypeScript and Tailwind CSS.
 
 ## Features
 
@@ -22,8 +22,8 @@ Welcome to **Purdia** — a modern Vue 3 admin dashboard template built with Typ
 Install dependencies and start the dev server:
 
 \`\`\`bash
-git clone https://github.com/anggagewor/purdia.git
-cd purdia
+git clone https://github.com/vellyzium/Demo-Tools.git
+cd Demo-Tools
 npm install
 npm run dev
 \`\`\`
@@ -53,7 +53,7 @@ Inline code: use \`useApi()\` to fetch data.
 
 ## Links & Images
 
-Visit the [official documentation](https://purdia.dev) for more details.
+Visit the [official documentation](https://vellyzium.dev) for more details.
 
 ![Dashboard Screenshot](https://via.placeholder.com/600x300/6366f1/ffffff?text=Dashboard+Preview)
 
