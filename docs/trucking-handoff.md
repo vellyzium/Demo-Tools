@@ -21,3 +21,7 @@ Reused the installed dependencies. Node 22 focused tests passed 11/11, build pas
 ## Next
 
 Rehearse in a fresh presentation profile on the target device. Physical phones, other browser engines, storage quota failures and authenticated modules remain unverified. No shared database, real payments or automated messaging. Collect workflow timing before expanding scope.
+
+## Branding and export update
+
+CV Rifki Jaya · Rit dan Uang Jalan. Excel is the default with CSV available. Regenerated ten Edge captures. Node 22 focused tests passed 12/12, build passed and lint reported 128 warnings and zero errors. Edge downloads verified with openpyxl and CSV parsing for six trips and filtered Agus. The reader supplied a missing default style. Desktop Excel was not tested. The P0 late receipt issue remains open.

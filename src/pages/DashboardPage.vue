@@ -83,7 +83,7 @@ function getStatusVariant(status: string) {
         :to="{ name: 'trucking-demo' }"
         class="rounded-lg bg-orange-400 px-4 py-2 font-semibold text-gray-950 hover:bg-orange-300"
       >
-        Demo trucking · Rit &amp; uang jalan →
+        Demo trucking · Rit dan Uang Jalan →
       </RouterLink>
     </div>
 

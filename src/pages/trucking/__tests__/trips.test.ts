@@ -1,7 +1,16 @@
 import { describe, it, expect } from 'vitest'
+import { workbookRows } from '../excel'
 import { readTrips, validAmounts, amounts, csv, emptyTrip, report, samples, settlement, summary } from '../trips'
 
 describe('Trucking demo', () => {
+  it('exports selected rows with numeric rupiah, literal text and blank ongoing margins', () => {
+    const rows = workbookRows(samples().filter(t => ['Dedi', 'Imam'].includes(t.driver))
+      .map(t => ({ ...t, driver: '=1+1' })))
+    expect(rows).toHaveLength(3)
+    expect(rows[1]?.[4]).toMatchObject({ type: String, value: '=1+1' })
+    expect(rows[1]?.[14]).toMatchObject({ type: Number, value: 1700000 })
+    expect(rows[2]?.[14]).toBeNull()
+  })
   it('excludes ongoing trips and reconciles the sample report', () => {
     const result = summary(samples())
     expect(result.revenue).toBe(24500000)

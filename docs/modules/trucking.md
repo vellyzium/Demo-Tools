@@ -5,7 +5,7 @@ Run npm ci and npm run dev from the workspace root. Open /demo/trucking on the V
 1. Check the four completed trips against the simulated WhatsApp report (Rp24.500.000 revenue, Rp18.250.000 direct cost, Rp6.250.000 margin).
 2. Open Dedi's trip and increase tolls by Rp100.000. Save. Margin should decrease to Rp6.150.000 and reimbursement should rise to Rp400.000.
 3. Mark the difference paid. The pending count falls without affecting margin. Agus should still owe Rp200.000.
-4. Try filters, CSV and manual WhatsApp copy. Restore samples only in a disposable browser profile.
+4. Try filters, Excel, CSV and manual WhatsApp copy. Restore samples only in a disposable browser profile.
 
 ## Workflow and scope
 
@@ -13,7 +13,7 @@ Ask the owner how cash is reconciled today. In this demo the driver supplies exp
 
 Driver spending combines fuel, tolls, loading and other driver expenses. Direct cost adds office expenses once. Subtract direct cost from fare for direct margin before overhead and tax. Subtract driver spending from the advance for cash due. A positive balance is returned by the driver, a negative balance is reimbursed by the office and zero requires no payment.
 
-Search, date and status narrow the list, cards, pending balances, CSV and report. The chart compares up to six matching completed trips in list order. CSV includes ongoing trips with blank margins. Saving a trip outside the current selection clears filters to reveal it.
+Search, date and status narrow the list, cards, pending balances, Excel, CSV and report. The chart compares up to six matching completed trips in list order. Choose Ekspor to download an Excel workbook (.xlsx) by default or select CSV first. Both exports include ongoing trips with blank margins. Excel stores rupiah as numbers and freezes the header row. Saving a trip outside the current selection clears filters to reveal it.
 
 ## Presentasi 90 detik
 

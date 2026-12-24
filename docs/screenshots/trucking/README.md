@@ -1,6 +1,6 @@
-# Rit dan uang jalan
+# Rit dan Uang Jalan
 
-CV Armada Jaya · Simulasi 24 Desember 2026
+CV Rifki Jaya · Simulasi 24 Desember 2026
 
 Pilih gambar untuk melihat ukuran asli. Tujuh gambar desktop memakai lebar 1440 px dan tiga gambar ponsel 390 px. Semua gambar berasal dari aplikasi yang berjalan di Microsoft Edge dengan data fiktif. Gambar 05 memakai filter sehingga totalnya berbeda.
 

@@ -97,7 +97,7 @@ export function summary(rows: Trip[]) {
 export function report(rows: Trip[]) {
   const { finished, pending, revenue, costs, margin } = summary(rows)
   return [
-    '*CV Armada Jaya • Simulasi*',
+    '*CV Rifki Jaya • Simulasi*',
     'Tanggal rit: ' + [...new Set(rows.map(t => t.date))].sort().join(', '),
     finished.length + ' rit selesai • ' + (rows.length - finished.length) + ' di jalan',
     '', '*Rit selesai*', 'Pendapatan: ' + rp(revenue), 'Biaya perjalanan: ' + rp(costs),
@@ -108,14 +108,17 @@ export function report(rows: Trip[]) {
   ].join('\n')
 }
 
-export function csv(rows: Trip[]) {
+export function exportRows(rows: Trip[]) {
   const keys = Object.keys(fields) as (keyof typeof fields)[]
-  const lines = [
+  return [
     ['Tanggal','Asal','Tujuan','Plat','Sopir','Status',...Object.values(fields),'Biaya rit','Margin selesai','Selisih awal','Penyelesaian'],
     ...rows.map(t => [t.date,t.origin,t.destination,t.plate,t.driver,t.done ? 'Selesai' : 'Di jalan',
       ...keys.map(key => t[key]),amounts(t).cost,t.done ? amounts(t).margin : '',amounts(t).balance,settlement(t)]),
   ]
-  return lines.map(row => row.map(value => {
+}
+
+export function csv(rows: Trip[]) {
+  return exportRows(rows).map(row => row.map(value => {
     const prefix = typeof value === 'string' && /^\s*[=+@-]/.test(value) ? "'" : ''
     return '"' + prefix + String(value).replaceAll('"','""') + '"'
   }).join(',')).join('\r\n')

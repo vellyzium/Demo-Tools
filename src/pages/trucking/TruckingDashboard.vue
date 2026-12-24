@@ -64,7 +64,7 @@ function persist() {
   try {
     localStorage.setItem(key, JSON.stringify(trips.value))
     storageError.value = ''
-  } catch { storageError.value = 'Gagal menyimpan. Hapus filter dan ekspor CSV sebelum menutup halaman.' }
+  } catch { storageError.value = 'Gagal menyimpan. Hapus filter dan ekspor data sebelum menutup halaman.' }
 }
 function reset() {
   if (!confirm('Hapus perubahan demo dan pulihkan enam rit contoh?')) return
@@ -103,10 +103,29 @@ async function copy() {
     feedback.value = 'Gunakan perintah Salin pada teks yang dipilih.'
   }
 }
-function download() {
+const format = ref<'xlsx' | 'csv'>('xlsx')
+const exporting = ref(false)
+const exportError = ref('')
+
+async function download() {
+  const selected = rows.value
+  const filename = 'rit-' + today()
+  exportError.value = ''
+  if (format.value === 'xlsx') {
+    exporting.value = true
+    try {
+      const { downloadExcel } = await import('./excel')
+      await downloadExcel(selected, filename + '.xlsx')
+    } catch {
+      exportError.value = 'Ekspor Excel gagal. Coba lagi atau pilih CSV.'
+    } finally {
+      exporting.value = false
+    }
+    return
+  }
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob(['\ufeff',csv(rows.value)], { type: 'text/csv;charset=utf-8' }))
-  link.download = 'rit-' + today() + '.csv'
+  link.download = filename + '.csv'
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
 }
@@ -117,8 +136,8 @@ function download() {
     <header class="bg-slate-900 text-white">
       <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
         <div>
-          <p class="text-orange-300 text-xs font-semibold tracking-widest">CV ARMADA JAYA · SIMULASI</p>
-          <h1 class="text-2xl font-bold mt-1">Rit &amp; uang jalan</h1>
+          <p class="text-orange-300 text-xs font-semibold tracking-widest">CV Rifki Jaya · SIMULASI</p>
+          <h1 class="text-2xl font-bold mt-1">Rit dan Uang Jalan</h1>
         </div>
         <div class="flex flex-wrap gap-2">
           <button :disabled="!rows.length" @click="feedback = ''; preview?.showModal()">Laporan WhatsApp</button>
@@ -163,7 +182,14 @@ function download() {
         <template #header>
           <div class="flex flex-wrap gap-2 items-center justify-between">
             <h2>Daftar rit ({{ rows.length }})</h2>
-            <button :disabled="!rows.length" @click="download">Ekspor CSV ↓</button>
+            <div class="flex gap-2">
+              <select v-model="format" aria-label="Format ekspor" :disabled="exporting">
+                <option value="xlsx">Excel (.xlsx)</option>
+                <option value="csv">CSV</option>
+              </select>
+              <button :disabled="!rows.length || exporting" @click="download">{{ exporting ? 'Menyiapkan…' : 'Ekspor ↓' }}</button>
+            </div>
+            <p v-if="exportError" role="alert">{{ exportError }}</p>
           </div>
         </template>
         <div class="overflow-x-auto">
@@ -184,7 +210,7 @@ function download() {
         </div>
       </BaseCard>
       <footer class="flex flex-wrap justify-between gap-3 text-sm">
-        <p>Data simulasi hanya di browser ini. Laporan dan CSV mengikuti filter.</p>
+        <p>Data simulasi hanya di browser ini. Laporan dan ekspor mengikuti filter.</p>
         <button @click="reset">Pulihkan data contoh</button>
       </footer>
     </main>
