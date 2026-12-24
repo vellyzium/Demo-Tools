@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi rit dan uang jalan | Demo-Tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172940;background:#f2f5f9;font:1rem/1.55 system-ui,sans-serif}
+header{background:#102139;color:white;padding:2rem max(5vw,(100vw - 1180px)/2)}
+header p{max-width:76ch;margin:.6rem 0}strong{color:#ffc084}h1{font-size:clamp(1.8rem,4vw,3rem);margin:.25rem 0;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1rem}nav a{color:white;text-underline-offset:.3rem}
+main{width:min(90%,1180px);margin:auto;padding-bottom:3rem}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+#ponsel{grid-template-columns:repeat(3,minmax(0,1fr))}
+h2{margin:2rem 0 1rem}article{background:white;border:1px solid #d5dfea;border-radius:14px;overflow:hidden;break-inside:avoid}
+article a{display:block;text-decoration:none;color:inherit}
+a:focus-visible{outline:4px solid #df7619;outline-offset:-4px}
+img{display:block;width:100%;height:clamp(210px,25vw,335px);object-fit:contain;object-position:center;background:#dce5ef;border-bottom:1px solid #d5dfea}
+#ponsel img{height:510px}
+h3,p{margin:.75rem 1.2rem}h3{font-size:1.14rem;color:#114f87}a:hover h3{text-decoration:underline}
+article p:last-child{color:#075b52;font-weight:600;padding-bottom:.6rem}
+@media(max-width:760px){section,#ponsel{grid-template-columns:1fr}}
+@media print{nav{display:none}section,#ponsel{display:block}img,#ponsel img{object-fit:contain;height:30vh}}
+</style>
+<header><strong>CV Armada Jaya · Simulasi 24 Desember 2026</strong><h1>Rit dan uang jalan</h1><p>Pilih gambar untuk melihat ukuran asli. Tujuh gambar desktop memakai lebar 1440 px dan tiga gambar ponsel 390 px. Semua gambar berasal dari aplikasi yang berjalan di Microsoft Edge dengan data fiktif. Gambar 05 memakai filter sehingga totalnya berbeda.</p>
+<nav aria-label="Jenis layar"><a href="#desktop">Desktop · 01–07</a><a href="#ponsel">Ponsel · 08–10</a></nav></header>
+<main><h2>Desktop</h2><section id="desktop">
+<article><a href="01-dashboard.png"><img src="01-dashboard.png" alt="Enam rit tercatat. Empat selesai dan dua masih di jalan."><h3>01 · Ringkasan operasional ↗</h3></a>
+<p>Enam rit tercatat. Empat selesai dan dua masih di jalan.</p><p>Rit mana yang masuk perhitungan margin?</p></article>
+
+<article><a href="02-trips.png"><img src="02-trips.png" alt="Rute, kendaraan, sopir, biaya, dan margin per rit."><h3>02 · Daftar rit ↗</h3></a>
+<p>Rute, kendaraan, sopir, biaya, dan margin per rit.</p><p>Rit mana yang menyisakan rupiah paling banyak?</p></article>
+
+<article><a href="03-create.png"><img src="03-create.png" alt="Rudi berangkat dari Bandung ke Bekasi dengan uang jalan Rp1.400.000. Contoh ini belum disimpan."><h3>03 · Tambah rit ↗</h3></a>
+<p>Rudi berangkat dari Bandung ke Bekasi dengan uang jalan Rp1.400.000. Contoh ini belum disimpan.</p><p>Informasi apa yang dibutuhkan sebelum truk berangkat?</p></article>
+
+<article><a href="04-edit.png"><img src="04-edit.png" alt="Dedi menerima Rp4.800.000 dan mengeluarkan Rp5.100.000."><h3>04 · Ubah rit ↗</h3></a>
+<p>Dedi menerima Rp4.800.000 dan mengeluarkan Rp5.100.000.</p><p>Di mana Anda mencatat bukti tol tambahan?</p></article>
+
+<article><a href="05-cash.png"><img src="05-cash.png" alt="Filter Selisih tertunda menampilkan dua rit. Kantor mengganti Rp300.000 kepada Dedi dan Agus mengembalikan Rp200.000."><h3>05 · Selisih uang jalan ↗</h3></a>
+<p>Filter Selisih tertunda menampilkan dua rit. Kantor mengganti Rp300.000 kepada Dedi dan Agus mengembalikan Rp200.000.</p><p>Siapa yang perlu membayar dan siapa yang mengonfirmasi?</p></article>
+
+<article><a href="06-finance.png"><img src="06-finance.png" alt="Pendapatan Rp24.500.000 dikurangi biaya langsung Rp18.250.000 menyisakan Rp6.250.000."><h3>06 · Margin langsung ↗</h3></a>
+<p>Pendapatan Rp24.500.000 dikurangi biaya langsung Rp18.250.000 menyisakan Rp6.250.000.</p><p>Biaya apa yang masih harus dikurangkan untuk menghitung laba bersih?</p></article>
+
+<article><a href="07-report.png"><img src="07-report.png" alt="Pratinjau laporan empat rit selesai dan dua selisih sebelum koreksi tol. Pengiriman manual."><h3>07 · Laporan WhatsApp ↗</h3></a>
+<p>Pratinjau laporan empat rit selesai dan dua selisih sebelum koreksi tol. Pengiriman manual.</p><p>Apa yang perlu diperiksa sebelum laporan dibagikan?</p></article>
+</section><h2>Ponsel</h2><section id="ponsel">
+<article><a href="08-mobile.png"><img src="08-mobile.png" alt="Tampilan penuh dari ringkasan sampai daftar enam rit di layar sempit."><h3>08 · Dasbor di ponsel ↗</h3></a>
+<p>Tampilan penuh dari ringkasan sampai daftar enam rit di layar sempit.</p><p>Seberapa cepat Anda menemukan selisih yang perlu ditindaklanjuti?</p></article>
+
+<article><a href="09-mobile-entry.png"><img src="09-mobile-entry.png" alt="Bagian atas formulir Rudi. Tombol simpan berada di bawah area yang terlihat."><h3>09 · Input rit di ponsel ↗</h3></a>
+<p>Bagian atas formulir Rudi. Tombol simpan berada di bawah area yang terlihat.</p><p>Apakah Anda bisa mengecek jumlah nol pada uang jalan dengan mudah?</p></article>
+
+<article><a href="10-mobile-details.png"><img src="10-mobile-details.png" alt="Bagian bawah formulir Dedi menampilkan pengeluaran, penggantian, dan tombol simpan."><h3>10 · Rincian biaya di ponsel ↗</h3></a>
+<p>Bagian bawah formulir Dedi menampilkan pengeluaran, penggantian, dan tombol simpan.</p><p>Bagaimana Anda memastikan rit yang akan dilunasi sudah benar?</p></article>
+</section></main></html>
