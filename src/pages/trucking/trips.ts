@@ -29,6 +29,31 @@ export function emptyTrip(): Trip {
   }
 }
 
+
+export const maxAmount = 99999999999
+export const labels = { origin: 'Asal', destination: 'Tujuan', plate: 'Nomor polisi', driver: 'Sopir' }
+
+export function validAmounts(t: Trip) {
+  return (Object.keys(fields) as (keyof typeof fields)[]).every(key =>
+    Number.isSafeInteger(t[key]) && t[key] >= 0 && t[key] <= maxAmount)
+}
+
+export function readTrips(raw: string): Trip[] {
+  const rows = JSON.parse(raw)
+  const ids = new Set<string>()
+  if (!Array.isArray(rows)) throw new Error('Format data tidak sesuai')
+  for (const t of rows) {
+    if (!t || typeof t.id !== 'string' || !t.id || ids.has(t.id) ||
+      typeof t.done !== 'boolean' || typeof t.settled !== 'boolean' ||
+      typeof t.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(t.date) ||
+      new Date(t.date).toISOString().slice(0, 10) !== t.date ||
+      !Object.keys(labels).every(k => typeof t[k] === 'string' && t[k].trim()) ||
+      !validAmounts(t)) throw new Error('Data rit tidak valid')
+    ids.add(t.id)
+  }
+  return rows
+}
+
 export function samples(): Trip[] {
   function trip(id: string, origin: string, destination: string, plate: string, driver: string,
     fare: number, advance: number, fuel: number, toll: number, handling: number, other: number,
@@ -57,7 +82,7 @@ export function settlement(t: Trip) {
   const { balance } = amounts(t)
   if (!t.done) return 'Belum final'
   if (!balance) return 'Pas'
-  if (t.settled) return 'Sudah beres'
+  if (t.settled) return 'Lunas'
   return (balance > 0 ? 'Sopir kembalikan ' : 'Kantor ganti ') + rp(Math.abs(balance))
 }
 
@@ -76,8 +101,9 @@ export function report(rows: Trip[]) {
     'Tanggal rit: ' + [...new Set(rows.map(t => t.date))].sort().join(', '),
     finished.length + ' rit selesai • ' + (rows.length - finished.length) + ' di jalan',
     '', '*Rit selesai*', 'Pendapatan: ' + rp(revenue), 'Biaya perjalanan: ' + rp(costs),
-    'Estimasi margin: ' + rp(margin), 'Sebelum biaya tetap dan pajak.',
+    'Margin langsung: ' + rp(margin), 'Belum termasuk biaya tetap dan pajak.',
     '', '*Penyelesaian uang jalan (' + pending.length + ')*',
+    ...(!pending.length ? ['Tidak ada selisih tertunda.'] : []),
     ...pending.map(t => t.plate + ' • ' + t.driver + ' • ' + settlement(t)),
   ].join('\n')
 }

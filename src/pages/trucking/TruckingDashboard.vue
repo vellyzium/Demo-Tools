@@ -1,33 +1,32 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 import { BaseCard, StatCard } from '@purdia/ui'
 import { BarChart } from '@purdia/charts'
-import { amounts, csv, emptyTrip, fields, report, rp, samples, settlement, summary, today } from './trips'
+import { amounts, csv, emptyTrip, fields, labels, maxAmount, validAmounts, readTrips, report, rp, samples, settlement, summary, today } from './trips'
 import type { Trip } from './trips'
 
 const key = 'demo-tools.trucking.v1'
-const local = ref(true)
+const storageError = ref('')
+const unreadable = ref(false)
 function load(): Trip[] {
   try {
     const saved = localStorage.getItem(key)
-    if (saved) {
-      const parsed = JSON.parse(saved)
-      if (Array.isArray(parsed) && parsed.every(t => t && Object.keys(emptyTrip()).every(k =>
-        typeof t[k] === typeof emptyTrip()[k as keyof Trip]))) return parsed
-    }
-  } catch { local.value = false }
-  return samples()
+    return saved === null ? samples() : readTrips(saved)
+  } catch {
+    unreadable.value = true
+    storageError.value = 'Data lokal tidak dapat dibaca. Contoh sementara ditampilkan. Perubahan tidak disimpan sampai data contoh dipulihkan.'
+    return samples()
+  }
 }
 const trips = ref(load())
 const query = ref('')
 const status = ref('Semua status')
 const date = ref('')
 const editing = ref(emptyTrip())
-const editor = ref<HTMLDialogElement>()
-const preview = ref<HTMLDialogElement>()
-const message = ref<HTMLTextAreaElement>()
+const editor = useTemplateRef('editor')
+const preview = useTemplateRef('preview')
+const message = useTemplateRef('message')
 const feedback = ref('')
-const labels = { origin: 'Asal', destination: 'Tujuan', plate: 'Nomor polisi', driver: 'Sopir' }
 const rows = computed(() => trips.value.filter(t => {
   if (date.value && t.date !== date.value) return false
   if (![t.origin,t.destination,t.driver,t.plate].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())) return false
@@ -61,13 +60,15 @@ function clear() {
   status.value = 'Semua status'
 }
 function persist() {
+  if (unreadable.value) return
   try {
     localStorage.setItem(key, JSON.stringify(trips.value))
-    local.value = true
-  } catch { local.value = false }
+    storageError.value = ''
+  } catch { storageError.value = 'Gagal menyimpan. Hapus filter dan ekspor CSV sebelum menutup halaman.' }
 }
 function reset() {
   if (!confirm('Hapus perubahan demo dan pulihkan enam rit contoh?')) return
+  unreadable.value = false
   trips.value = samples()
   clear()
   persist()
@@ -78,6 +79,7 @@ function edit(t = emptyTrip()) {
   editor.value?.scrollTo(0,0)
 }
 function save() {
+  if (!validAmounts(editing.value)) return
   const t = { ...editing.value }
   t.settled = t.done && !!draft.value.balance && t.settled
   if (exists.value) trips.value = trips.value.map(row => row.id === t.id ? t : row)
@@ -111,7 +113,7 @@ function download() {
 </script>
 
 <template>
-  <div class="trucking min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+  <div lang="id" class="trucking min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
     <header class="bg-slate-900 text-white">
       <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
         <div>
@@ -125,32 +127,33 @@ function download() {
       </div>
     </header>
     <main class="mx-auto max-w-7xl space-y-5 p-4 sm:p-6">
-      <div class="flex flex-wrap items-center gap-2">
-        <input v-model="query" class="grow" type="search" aria-label="Cari rit" placeholder="Cari rute, sopir, atau plat…">
+      <p v-if="storageError" role="alert" class="rounded-lg bg-amber-100 p-3 text-amber-950">{{ storageError }}</p>
+      <div class="filters flex flex-wrap items-center gap-2">
+        <input v-model="query" class="grow basis-56" type="search" aria-label="Cari rit" placeholder="Cari rute, sopir, atau plat…">
         <input v-model="date" type="date" aria-label="Tanggal rit">
         <select v-model="status" aria-label="Status rit">
           <option v-for="s in ['Semua status','Selesai','Di jalan','Selisih tertunda','Margin negatif']" :key="s">{{ s }}</option>
         </select>
         <button @click="clear">Hapus filter</button>
       </div>
-      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="metrics grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard title="Rit selesai" :value="totals.finished.length" :subtitle="(rows.length-totals.finished.length) + ' rit di jalan'" />
         <StatCard title="Pendapatan" :value="rp(totals.revenue)" subtitle="Tarif rit selesai" />
         <StatCard title="Biaya perjalanan" :value="rp(totals.costs)" subtitle="Sopir + kantor · rit selesai" />
-        <StatCard title="Estimasi margin" :value="rp(totals.margin)" subtitle="Sebelum biaya tetap & pajak" />
+        <StatCard :class="totals.margin < 0 ? 'loss' : 'gain'" title="Margin langsung" :value="rp(totals.margin)" subtitle="Bukan laba bersih · belum termasuk biaya tetap dan pajak" />
       </div>
       <div class="grid gap-4 lg:grid-cols-3">
         <BaseCard class="lg:col-span-2">
-          <template #header><h2>Tarif dan biaya · {{ chart.labels.length }} rit selesai pertama</h2></template>
+          <template #header><h2>Tarif dan biaya (Rp) · {{ chart.labels.length }} dari {{ totals.finished.length }} rit selesai</h2></template>
           <BarChart v-if="chart.labels.length" :data="chart" :height="195" />
           <p v-else>Belum ada rit selesai dalam pilihan ini.</p>
         </BaseCard>
         <BaseCard>
           <template #header><h2>Selisih tertunda ({{ totals.pending.length }})</h2></template>
           <div class="max-h-52 overflow-auto space-y-2">
-            <button v-for="t in totals.pending" :key="t.id" class="w-full text-left" @click="edit(t)">
+            <button v-for="t in totals.pending" :key="t.id" class="pending w-full text-left" @click="edit(t)">
               {{ t.driver }} · {{ t.plate }} →
-              <span class="block font-normal">{{ settlement(t) }}</span>
+              <span :class="amounts(t).balance < 0 ? 'pay' : 'collect'" class="block">{{ settlement(t) }}</span>
             </button>
             <p v-if="!totals.pending.length">Tidak ada selisih tertunda dalam pilihan ini.</p>
           </div>
@@ -164,24 +167,24 @@ function download() {
           </div>
         </template>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left whitespace-nowrap">
+          <table class="w-full text-sm text-left">
             <thead><tr><th>Rute</th><th>Armada</th><th>Status &amp; kas</th><th>Tarif</th><th>Biaya</th><th>Margin</th><th>Detail</th></tr></thead>
             <tbody>
               <tr v-for="t in rows" :key="t.id">
                 <td>{{ t.origin }} → {{ t.destination }}<small>{{ t.date }}</small></td>
                 <td>{{ t.plate }}<small>{{ t.driver }}</small></td>
-                <td>{{ t.done ? 'Selesai' : 'Di jalan' }}<small>{{ settlement(t) }}</small></td>
-                <td>{{ rp(t.fare) }}</td><td>{{ rp(amounts(t).cost) }}</td>
-                <td :class="amounts(t).margin < 0 ? 'text-red-500' : 'text-emerald-600'">{{ t.done ? rp(amounts(t).margin) : '—' }}</td>
-                <td><button @click="edit(t)">Ubah</button></td>
+                <td><span class="state" :class="{ moving: !t.done }">{{ t.done ? 'Selesai' : 'Di jalan' }}</span><small>{{ settlement(t) }}</small></td>
+                <td data-title="Tarif">{{ rp(t.fare) }}</td><td data-title="Biaya">{{ rp(amounts(t).cost) }}</td>
+                <td data-title="Margin" :class="amounts(t).margin < 0 ? 'text-red-500' : 'text-emerald-600'">{{ t.done ? rp(amounts(t).margin) : '—' }}</td>
+                <td><button :aria-label="'Ubah rit ' + t.driver" @click="edit(t)">Ubah</button></td>
               </tr>
             </tbody>
           </table>
-          <p v-if="!rows.length" class="p-5">Tidak ada rit yang sesuai.</p>
+          <p v-if="!rows.length" class="p-5">{{ trips.length ? 'Tidak ada rit yang sesuai. Coba hapus filter.' : 'Belum ada rit. Tambah rit atau pulihkan data contoh.' }}</p>
         </div>
       </BaseCard>
       <footer class="flex flex-wrap justify-between gap-3 text-sm">
-        <p>{{ local ? 'Data simulasi hanya di browser ini.' : 'Penyimpanan gagal. Ekspor sebelum menutup.' }} Laporan dan CSV mengikuti filter.</p>
+        <p>Data simulasi hanya di browser ini. Laporan dan CSV mengikuti filter.</p>
         <button @click="reset">Pulihkan data contoh</button>
       </footer>
     </main>
@@ -193,27 +196,27 @@ function download() {
         </div>
         <div class="grid grid-cols-2 gap-3">
           <label v-for="(label,k) in labels" :key="k">{{ label }}
-            <input v-model.trim="editing[k]" required maxlength="60" pattern=".*\S.*">
+            <input v-model.trim="editing[k]" @input="k === 'driver' && (editing.settled = false)" required maxlength="60" pattern=".*\S.*">
           </label>
           <label>Tanggal rit<input v-model="editing.date" required type="date" :max="today()"></label>
           <label>Status<select v-model="editing.done" @change="editing.settled = false">
             <option :value="false">Di jalan</option><option :value="true">Selesai</option>
           </select></label>
         </div>
-        <h2>Rincian rupiah</h2>
+        <h2>Rincian biaya dan tarif (Rp)</h2><p class="text-sm">Masukkan rupiah bulat dari 0 hingga {{ rp(maxAmount) }}. Uang jalan bukan biaya tambahan.</p>
         <div class="grid grid-cols-2 gap-3">
           <label v-for="(label,k) in fields" :key="k">{{ label }}
-            <input v-model.number="editing[k]" required type="number" inputmode="numeric" min="0" max="99999999999"
+            <input v-model.number="editing[k]" required type="number" inputmode="numeric" min="0" :max="maxAmount" step="1"
               @input="resetSettlement(k)">
           </label>
         </div>
-        <div class="rounded-lg bg-slate-900 p-4 text-white">
-          <p>Biaya rit {{ rp(draft.cost) }} · Margin {{ rp(draft.margin) }}</p>
+        <div v-if="validAmounts(editing)" class="rounded-lg bg-slate-900 p-4 text-white">
+          <p>Biaya rit {{ rp(draft.cost) }} · Margin langsung {{ rp(draft.margin) }}</p>
           <p>Pengeluaran sopir {{ rp(draft.spent) }}</p>
           <strong class="text-orange-300">{{ settlement({ ...editing, settled: false }) }}</strong>
         </div>
-        <label v-if="editing.done && draft.balance" class="block">
-          <input v-model="editing.settled" type="checkbox"> Selisih sudah dibayarkan
+        <label v-if="validAmounts(editing) && editing.done && draft.balance" class="block">
+          <input v-model="editing.settled" type="checkbox"> {{ draft.balance > 0 ? 'Sopir sudah mengembalikan sisa uang' : 'Kantor sudah mengganti kekurangan' }}
         </label>
         <div class="flex gap-2 justify-end">
           <button v-if="exists" type="button" @click="remove">Hapus rit</button>
@@ -222,7 +225,7 @@ function download() {
       </form>
     </dialog>
     <dialog ref="preview" aria-label="Laporan WhatsApp">
-      <h2>Laporan WhatsApp</h2>
+      <h2>Laporan WhatsApp</h2><p class="text-sm">Salin dan kirim secara manual. Laporan mengikuti filter aktif.</p>
       <textarea ref="message" class="my-4 w-full" readonly rows="14" aria-label="Teks laporan" :value="report(rows)"></textarea>
       <p role="status">{{ feedback }}</p>
       <button @click="preview?.close()">Tutup</button>
@@ -239,6 +242,7 @@ button,input:not([type=checkbox]),select,textarea {
 button { cursor:pointer }
 button:hover { background-color:#94a3b82b }
 button:disabled { opacity:.45; cursor:default }
+button.primary:hover { background:#ffa55e }
 button.primary { background:#ff913d; color:#0f172a }
 select option { background:white; color:#0f172a }
 td,th { padding:.9rem 1rem; border-bottom:1px solid #94a3b833 }
@@ -248,4 +252,40 @@ dialog::backdrop { background:#020617aa }
 label { font-size:.85rem; font-weight:500; min-width:0 }
 label input:not([type=checkbox]), label select { display:block; margin-top:.3rem; width:100% }
 .trucking :deep(h3) { overflow-wrap:anywhere }
+
+.trucking { font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+:focus-visible { outline:3px solid #3985cf; outline-offset:2px }
+.gain :deep(h3), .collect { color:#047857 }
+.loss :deep(h3), .pay { color:#be123c }
+.pending { border-left:4px solid #94a3b8 }
+.state { display:inline-block; padding:.1rem .5rem; border-radius:.4rem; background:#d1fae5; color:#065f46; font-weight:600 }
+.moving { background:#dbeafe; color:#1e40af }
+thead { background:#94a3b815 }
+th:nth-child(n+4),td:nth-child(n+4) { text-align:right }
+td:first-child { font-weight:600 }
+td { overflow-wrap:anywhere }
+td[data-title] { white-space:nowrap }
+td small { font-weight:400 }
+td button { color:#2563eb }
+.dark .gain :deep(h3), .dark .collect { color:#6ee7b7 }
+.dark .loss :deep(h3), .dark .pay { color:#fda4af }
+.dark td button { color:#93c5fd }
+@media(max-width:1023px) {
+  table,tbody { display:block }
+  thead { display:none }
+  tr { display:grid; grid-template-columns:1fr auto; gap:.5rem; padding:1rem; border-bottom:1px solid #94a3b855 }
+  td { white-space:normal; padding:0; border:0; min-width:0 }
+  td:last-child { grid-area:1/2 }
+  td:nth-child(2),td:nth-child(3),td[data-title] { grid-column:1/-1; display:flex; justify-content:space-between; gap:.5rem; align-items:center; flex-wrap:wrap }
+  td[data-title]::before { content:attr(data-title); color:inherit; font-weight:400 }
+  td[data-title] { font-weight:600; white-space:normal }
+}
+@media(max-width:639px) {
+  .metrics > div { padding:.75rem; min-width:0 }
+  .metrics :deep(h3) { font-size:clamp(.85rem,4.1vw,1.25rem); line-height:1.4 }
+  .filters > * { flex:1 1 44%; width:100% }
+  .filters input[type=search],.filters button { flex-basis:100% }
+  dialog { padding:1rem }
+  label input:not([type=checkbox]),label select { padding:.55rem .35rem; font-size:1rem }
+}
 </style>

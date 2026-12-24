@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { amounts, csv, emptyTrip, report, samples, settlement, summary } from '../trips'
+import { readTrips, validAmounts, amounts, csv, emptyTrip, report, samples, settlement, summary } from '../trips'
 
 describe('Trucking demo', () => {
   it('excludes ongoing trips and reconciles the sample report', () => {
@@ -25,5 +25,41 @@ describe('Trucking demo', () => {
   it('exports only the selected trips and quotes spreadsheet formulas', () => {
     expect(csv([{ ...emptyTrip(), driver: '=2+2' }])).toContain("'=2+2")
     expect(summary([]).margin).toBe(0)
+  })
+})
+
+describe('Trip reconciliation and persistence', () => {
+  it('reconciles both parties without reducing the margin twice', () => {
+    const rows = samples()
+    const dedi = rows[0]!
+    expect(summary(rows).finished).toHaveLength(4)
+    dedi.toll += 100000
+    expect(settlement(dedi)).toBe('Kantor ganti Rp400.000')
+    expect(summary(rows).margin).toBe(6150000)
+    dedi.settled = true
+    expect(summary(rows).pending.map(settlement)).toEqual(['Sopir kembalikan Rp200.000'])
+    expect(summary(rows).margin).toBe(6150000)
+    expect(report(rows)).not.toContain('Dedi')
+  })
+
+  it('keeps balanced and unfinished trips out of pending payments', () => {
+    const t = { ...emptyTrip(), done: true, advance: 10, fuel: 1, toll: 2, handling: 3, other: 4, office: 5 }
+    expect(amounts(t)).toMatchObject({ spent: 10, cost: 15, balance: 0, margin: -15, pending: false })
+    expect(settlement(t)).toBe('Pas')
+    expect(summary([{ ...t, done: false, advance: 0 }]).pending).toEqual([])
+  })
+
+  it('preserves empty lists and rejects corrupt records', () => {
+    const rows = samples()
+    expect(readTrips('[]')).toEqual([])
+    expect(readTrips(JSON.stringify(rows))).toEqual(rows)
+    expect(() => readTrips(JSON.stringify([...rows, rows[0]]))).toThrow()
+    for (const patch of [{driver:' '}, {date:'2026-02-30'}, {fuel:-1}, {fare:'500'}]) {
+      expect(() => readTrips(JSON.stringify([{...rows[0], ...patch}]))).toThrow()
+    }
+  })
+
+  it.each([-1, 0.5, NaN, Infinity, 100000000000])('rejects invalid toll %s', toll => {
+    expect(validAmounts({...emptyTrip(), toll})).toBe(false)
   })
 })
