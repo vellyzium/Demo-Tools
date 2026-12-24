@@ -27,6 +27,16 @@ const routes: RouteRecordRaw[] = [
     name: 'timeline',
     component: () => import('@/pages/TimelinePage.vue'),
   },
+  {
+    path: '/analytics',
+    name: 'analytics',
+    component: () => import('@/pages/AnalyticsPage.vue'),
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    component: () => import('@/pages/SettingsPage.vue'),
+  },
 ]
 
 export default routes
