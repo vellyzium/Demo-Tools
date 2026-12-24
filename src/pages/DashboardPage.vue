@@ -77,9 +77,14 @@ function getStatusVariant(status: string) {
 
 <template>
   <div class="space-y-6">
-    <div>
-      <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
-      <p class="text-gray-500 mt-1">Welcome back, Angga 👋</p>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Dashboard</h1>
+      <RouterLink
+        :to="{ name: 'trucking-demo' }"
+        class="rounded-lg bg-orange-400 px-4 py-2 font-semibold text-gray-950 hover:bg-orange-300"
+      >
+        Demo trucking · Rit &amp; uang jalan →
+      </RouterLink>
     </div>
 
     <!-- Stats -->
